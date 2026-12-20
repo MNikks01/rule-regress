@@ -1,0 +1,72 @@
+# A sample policy for a US investment adviser's marketing, after the SEC marketing rule, 17 CFR 275.206(4)-1.
+# It shows how rules are written. It is not legal advice and covers a part of that rule only.
+version: 1
+fields:
+  audience: [retail, institutional]
+  vehicle: [mutual-fund, separate-account, private-fund]
+rules:
+  no-promised-returns:
+    says: Marketing must not promise a return or say that money can not be lost.
+    source: { cite: "17 CFR 275.206(4)-1(a)(1)", url: "https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" }
+    forbid:
+      mentions:
+        phrases: [guarante*, risk-free, can not lose, cannot lose, "can't lose", never lose]
+        except: [not guarante*, no guarante*, guaranteed by the fdic]
+
+  gross-needs-net:
+    says: Performance before fees may be shown only together with performance after fees.
+    source: { cite: "17 CFR 275.206(4)-1(d)(1)", url: "https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" }
+    when: { mentions: [gross return*, gross performance, gross of fees, before fees] }
+    require:
+      # In the same paragraph, so that net figures can not be moved to a footnote at the end.
+      paragraph:
+        all:
+          - mentions: [gross return*, gross performance, gross of fees, before fees]
+          - mentions: [net return*, net performance, net of fees, after fees]
+
+  standard-periods:
+    says: A retail page that shows performance must show one, five and ten years, or the life of the portfolio. Private funds are exempt.
+    source: { cite: "17 CFR 275.206(4)-1(d)(2)", url: "https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" }
+    when:
+      all:
+        - field: { audience: retail, vehicle: [mutual-fund, separate-account] }
+        - sentence: { all: [{ mentions: ["{percent}"] }, { mentions: [return*, performance, gained] }] }
+    require:
+      all:
+        - mentions: [one-year, 1-year]
+        - any:
+            - all: [{ mentions: [five-year, 5-year] }, { mentions: [ten-year, 10-year] }]
+            - mentions: [since inception, life of the portfolio]
+
+  no-sec-approval:
+    says: Marketing must not say or suggest that the SEC approved or reviewed the figures.
+    source: { cite: "17 CFR 275.206(4)-1(d)(3)", url: "https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" }
+    forbid:
+      mentions:
+        phrases: [sec ... approved, sec-approved, approved by the sec, reviewed by the sec, approved ... securities and exchange commission]
+        except:
+          [
+            not been approved by the sec,
+            not been reviewed by the sec,
+            sec has not approved,
+            not been approved ... securities and exchange commission,
+          ]
+
+  testimonial-disclosure:
+    says: A quote from a client must say that they are a client and whether they were paid.
+    source: { cite: "17 CFR 275.206(4)-1(b)(1)", url: "https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" }
+    when: { mentions: [testimonial*, our clients say, what clients say, client review*] }
+    require:
+      all:
+        - mentions: [current client*, is a client, are clients]
+        - mentions: [not compensated, was compensated, were compensated, not paid, was paid, were paid]
+
+  rating-date-and-source:
+    says: A third-party rating must name who gave it and the period it covers.
+    source: { cite: "17 CFR 275.206(4)-1(c)(2)", url: "https://www.law.cornell.edu/cfr/text/17/275.206(4)-1" }
+    when: { mentions: [five-star, 5-star, "ranked #1", ranked number one, top-rated] }
+    require:
+      sentence:
+        all:
+          - mentions: [rated by, ranked by, according to, awarded by]
+          - mentions: ["{year}"]

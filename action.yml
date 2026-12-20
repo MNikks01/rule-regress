@@ -1,0 +1,43 @@
+name: rule-regress
+description: Regression tests for compliance rules written as code. Every rule runs on every fixture, then each rule is broken on purpose.
+inputs:
+  dir:
+    description: The folder with rules.yml and fixtures.yml.
+    default: .
+  min-caught:
+    description: The share of broken rules that the fixtures must notice, in percent.
+    default: "80"
+  junit:
+    description: Also write the test results to this file as JUnit XML.
+    default: ""
+  base:
+    description: "Also list the verdicts that changed since this commit or branch, without failing. Needs fetch-depth: 0 in checkout."
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - name: Build rule-regress
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npx --yes pnpm@12.6.0 install --frozen-lockfile --silent
+        npx --yes pnpm@12.6.0 build
+    - name: Test the rules
+      shell: bash
+      # Inputs go through the environment, so nothing in them is read as shell code.
+      env:
+        CLI: ${{ github.action_path }}/dist/cli.js
+        DIR: ${{ inputs.dir }}
+        MIN_CAUGHT: ${{ inputs.min-caught }}
+        JUNIT: ${{ inputs.junit }}
+        BASE: ${{ inputs.base }}
+      run: |
+        if [ -n "$BASE" ]; then node "$CLI" diff --dir "$DIR" -- "$BASE"; fi
+        args=(test --dir "$DIR")
+        if [ -n "$JUNIT" ]; then args+=(--junit "$JUNIT"); fi
+        node "$CLI" "${args[@]}"
+        node "$CLI" mutate --dir "$DIR" --min-caught "$MIN_CAUGHT"

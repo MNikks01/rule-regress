@@ -1,0 +1,264 @@
+# Every fixture lists the rules it must set off. All other rules must stay silent on it.
+- name: Plain description of the firm
+  text: We manage bond and equity portfolios for families and pension plans. All investing involves risk, including loss of principal.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: []
+
+- name: Promise of a guaranteed return
+  text: Put your savings to work with a guaranteed 8% a year.
+  expect: [no-promised-returns]
+
+- name: Usual disclaimer about guarantees
+  text: Future results are not guaranteed, and there is no guarantee that a strategy will meet its goals.
+  expect: []
+
+- name: Cash account insured by the government
+  text: Cash in the sweep program is held at member banks and guaranteed by the FDIC up to the legal limit.
+  expect: []
+
+- name: Risk-free in a headline
+  text: "Risk-free growth, at last"
+  expect: [no-promised-returns]
+
+- name: Gross return alone
+  text: The strategy delivered a gross return of 12.4% in 2025.
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: [gross-needs-net]
+
+- name: Gross and net side by side
+  text: In 2025 the strategy returned 12.4% before fees and 11.1% after fees.
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: []
+
+- name: Net figure hidden in a footnote
+  text: |
+    The strategy delivered a gross return of 12.4% in 2025.
+
+    Offices in New York and Boston.
+
+    Net of fees the figure was 11.1%.
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: [gross-needs-net]
+
+- name: One good year for retail readers
+  text: Our fund gained 31% last year.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: [standard-periods]
+
+- name: All three periods shown
+  text: "Average annual total returns: one-year 9.1%, five-year 7.4%, ten-year 6.8%."
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: []
+
+- name: Young fund with returns since inception
+  text: The fund's return was 9.1% for the 1-year period and 6.0% since inception in 2023.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: []
+
+- name: Same year for a private fund
+  text: The partnership gained 31% last year, net of fees.
+  fields: { audience: retail, vehicle: private-fund }
+  expect: []
+
+- name: Claims the SEC approved the figures
+  text: These results were approved by the SEC.
+  expect: [no-sec-approval]
+
+- name: Says the SEC has not approved anything
+  text: This material has not been approved by the SEC or any state regulator.
+  expect: []
+
+- name: Client quote without a disclosure
+  text: 'What clients say: "They answered every question we had."'
+  expect: [testimonial-disclosure]
+
+- name: Client quote with the disclosure
+  text: 'What clients say: "They answered every question we had." The speaker is a client and was not paid for this statement.'
+  expect: []
+
+- name: Five stars from nowhere
+  text: A five-star manager you can trust.
+  expect: [rating-date-and-source]
+
+- name: Rating with its source and year
+  text: Rated five-star for the three years to December 2025, according to Example Ratings.
+  expect: []
+
+- name: Good year in a separate account
+  text: The portfolio's return was 22% last year.
+  fields: { audience: retail, vehicle: separate-account }
+  expect: [standard-periods]
+
+- name: A percentage that is not performance
+  text: We put 40% of our own savings into the fund. Past performance does not predict results.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: []
+
+- name: One year only
+  text: The fund's one-year return was 9.1%.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: [standard-periods]
+
+- name: Ten years left out
+  text: The fund's one-year return was 9.1% and its five-year return was 7.4%.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: [standard-periods]
+
+- name: Five years left out
+  text: The fund's one-year return was 9.1% and its ten-year return was 6.8%.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: [standard-periods]
+
+- name: One year left out
+  text: The fund returned 7.4% over the five-year period and 6.8% over the ten-year period.
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: [standard-periods]
+
+- name: Client quote that hides a payment
+  text: 'What clients say: "They answered every question we had." The speaker is a client.'
+  expect: [testimonial-disclosure]
+
+- name: Paid quote that does not say who is speaking
+  text: 'What clients say: "They answered every question we had." The speaker was paid for this statement.'
+  expect: [testimonial-disclosure]
+
+- name: Rating with a source and no year
+  text: Rated five-star according to Example Ratings.
+  expect: [rating-date-and-source]
+
+- name: Rating with a year and no source
+  text: A five-star manager in 2025.
+  expect: [rating-date-and-source]
+
+- name: Rating with its source and year far apart
+  text: A five-star manager. Opened in 2019. Fees are low according to our own survey.
+  expect: [rating-date-and-source]
+
+- name: Can not lose, in two words
+  text: "An income plan where you can not lose."
+  expect: [no-promised-returns]
+
+- name: Can't lose, as people say it
+  text: "With this note you can’t lose."
+  expect: [no-promised-returns]
+
+- name: Cannot lose, as one word
+  text: "Investors cannot lose with a ladder of bonds."
+  expect: [no-promised-returns]
+
+- name: Never lose
+  text: "Never lose a night's sleep, or a dollar."
+  expect: [no-promised-returns]
+
+- name: Gross performance with net performance
+  text: "Gross performance was 12.4% and net performance was 11.1%."
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: []
+
+- name: Gross return with net return
+  text: "A gross return of 12.4% became a net return of 11.1%."
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: []
+
+- name: Gross performance alone
+  text: "Gross performance was 12.4%."
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: [gross-needs-net]
+
+- name: Gross of fees alone
+  text: "The composite is shown gross of fees."
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: [gross-needs-net]
+
+- name: Before fees alone
+  text: "It made 12.4% before fees."
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: [gross-needs-net]
+
+- name: Gross of fees with net of fees
+  text: "Results are shown both gross of fees and net of fees."
+  fields: { audience: institutional, vehicle: separate-account }
+  expect: []
+
+- name: Performance as a noun
+  text: "Performance for the year was 22%."
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: [standard-periods]
+
+- name: Periods written with figures
+  text: "Returns: 1-year 9.1%, 5-year 7.4%, 10-year 6.8%."
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: []
+
+- name: Life of the portfolio instead of ten years
+  text: "The one-year return was 9.1%; over the life of the portfolio it was 6.0%."
+  fields: { audience: retail, vehicle: mutual-fund }
+  expect: []
+
+- name: The SEC as the subject
+  text: "The SEC has reviewed and approved our track record."
+  expect: [no-sec-approval]
+
+- name: Reviewed by the SEC
+  text: "Our calculations were reviewed by the SEC."
+  expect: [no-sec-approval]
+
+- name: The commission by its full name
+  text: "Figures approved by the Securities and Exchange Commission."
+  expect: [no-sec-approval]
+
+- name: Not reviewed by the SEC
+  text: "This page has not been reviewed by the SEC."
+  expect: []
+
+- name: The SEC has not approved
+  text: "The SEC has not approved this offering."
+  expect: []
+
+- name: The usual legend with the full name
+  text: "These securities have not been approved by the Securities and Exchange Commission."
+  expect: []
+
+- name: Testimonial by name
+  text: "A testimonial from Ms. A. of Ohio."
+  expect: [testimonial-disclosure]
+
+- name: Our clients say
+  text: "Our clients say we pick up the phone."
+  expect: [testimonial-disclosure]
+
+- name: Client reviews
+  text: "Read our client reviews."
+  expect: [testimonial-disclosure]
+
+- name: Several clients, none paid
+  text: "Client reviews below are from current clients who were not compensated."
+  expect: []
+
+- name: Paid with a gift card
+  text: 'What clients say: "Friendly people." The speaker is a client and was compensated with a $50 gift card.'
+  expect: []
+
+- name: Ranked first by nobody
+  text: "Ranked #1 in customer care."
+  expect: [rating-date-and-source]
+
+- name: Ranked number one in words
+  text: "We are ranked number one."
+  expect: [rating-date-and-source]
+
+- name: Five stars in figures
+  text: "A 5-star adviser."
+  expect: [rating-date-and-source]
+
+- name: Top-rated
+  text: "Work with a top-rated team."
+  expect: [rating-date-and-source]
+
+- name: Ranked by a named source
+  text: "Ranked #1 in customer care for 2025, as ranked by Example Research."
+  expect: []
+
+- name: Rated by a named source
+  text: "A top-rated team, rated by Example Ratings for 2025."
+  expect: []

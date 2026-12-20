@@ -1,0 +1,23 @@
+import { z } from "zod";
+import { UsageError } from "./lib/errors.js";
+
+const ConfigSchema = z.object({
+  /** Hard deadline for the whole command. */
+  RUN_TIMEOUT_MS: z.coerce.number().int().min(100).default(300_000),
+  /** Optional: with a key, Claude proposes fixtures; without one, the gaps that `mutate` finds do. */
+  ANTHROPIC_API_KEY: z.string().optional(),
+  /** Changed in tests only. */
+  ANTHROPIC_BASE_URL: z.url().optional(),
+  LLM_MODEL: z.string().default("claude-opus-5-5"),
+  LLM_TIMEOUT_MS: z.coerce.number().int().min(100).default(120_000),
+  /** GitHub Actions sets this to the file that becomes the job summary. */
+  GITHUB_STEP_SUMMARY: z.string().optional(),
+});
+export type Config = z.infer<typeof ConfigSchema>;
+
+/** Empty variables count as unset, which is how Compose and Actions pass a value nobody gave. */
+export function loadConfig(env: NodeJS.ProcessEnv): Config {
+  const parsed = ConfigSchema.safeParse(Object.fromEntries(Object.entries(env).filter(([, v]) => v !== "")));
+  if (!parsed.success) throw new UsageError(`Invalid configuration: ${z.prettifyError(parsed.error)}`);
+  return parsed.data;
+}
